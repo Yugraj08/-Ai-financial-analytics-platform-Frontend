@@ -157,7 +157,7 @@ const TransactionsPage = () => {
                     </td>
                     <td className="table-cell text-text-secondary hidden lg:table-cell">{formatDate(record.date)}</td>
                     <td className="table-cell text-right">
-                      <div className="flex items-center justify-end gap-1 opacity-0 group-hover:opacity-100 transition-opacity">
+                      <div className="flex items-center justify-end gap-1 md:opacity-0 md:group-hover:opacity-100 md:group-focus-within:opacity-100 transition-opacity">
                         <button onClick={() => setEditingRecord(record)}
                           className="p-2 rounded-lg text-text-muted hover:text-accent hover:bg-accent/10 transition-colors">
                           <Edit2 className="w-4 h-4" />

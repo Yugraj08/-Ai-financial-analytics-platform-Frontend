@@ -21,9 +21,9 @@ const StatCard = ({ title, value, icon: Icon, type = 'default', isCurrency = tru
       borderGlow: 'hover:border-error/30',
     },
     balance: {
-      iconBg: 'bg-purple-500/10',
-      iconColor: 'text-purple-400',
-      borderGlow: 'hover:border-purple-400/30',
+      iconBg: 'bg-accent/10',
+      iconColor: 'text-accent',
+      borderGlow: 'hover:border-accent/30',
     },
   };
 

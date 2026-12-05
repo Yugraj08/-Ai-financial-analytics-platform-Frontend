@@ -4,7 +4,7 @@ import { Loader2 } from 'lucide-react';
 import { cn } from '../../utils/formatters';
 
 const variants = {
-  primary: 'bg-accent text-white hover:bg-accent-hover focus:ring-accent shadow-lg shadow-accent/20 hover:shadow-accent/30',
+  primary: 'bg-black text-white hover:bg-neutral-800 focus:ring-accent ',
   secondary: 'bg-card border border-border text-text-primary hover:bg-card-hover focus:ring-border',
   danger: 'bg-error/10 text-error border border-error/20 hover:bg-error/20 focus:ring-error',
   ghost: 'bg-transparent text-text-secondary hover:text-text-primary hover:bg-card focus:ring-border',
@@ -12,9 +12,9 @@ const variants = {
 };
 
 const sizes = {
-  sm: 'px-3 py-1.5 text-caption rounded-lg gap-1.5',
-  md: 'px-5 py-2.5 text-body-sm rounded-xl gap-2',
-  lg: 'px-7 py-3.5 text-body rounded-xl gap-2.5',
+  sm: 'px-3 py-1.5 text-caption rounded-full gap-1.5',
+  md: 'px-5 py-2.5 text-body-sm rounded-full gap-2',
+  lg: 'px-7 py-3.5 text-body rounded-full gap-2.5',
 };
 
 const Button = forwardRef(({

@@ -7,7 +7,7 @@ const CustomTooltip = ({ active, payload, label }) => {
       <div className="bg-card border border-border rounded-xl px-4 py-3 shadow-glass">
         <p className="text-body-sm font-medium text-text-primary mb-2">{label}</p>
         {payload.map((entry, index) => (
-          <p key={index} className="text-caption" style={{ color: entry.color }}>
+          <p key={index} className="text-caption text-text-primary">
             {entry.name}: {formatCurrency(entry.value)}
           </p>
         ))}
@@ -17,27 +17,27 @@ const CustomTooltip = ({ active, payload, label }) => {
   return null;
 };
 
-const MonthlyBarChart = ({ data = [] }) => {
+const MonthlyBarChart = ({ data = [], featured = false }) => {
   if (!data || data.length === 0) {
     return (
-      <div className="flex items-center justify-center h-[250px] text-text-muted text-body-sm">
+      <div className={`flex items-center justify-center h-[190px] text-body-sm ${featured ? "text-white" : "text-text-muted"}`}>
         No monthly data available
       </div>
     );
   }
 
   return (
-    <ResponsiveContainer width="100%" height={300}>
+    <ResponsiveContainer width="100%" height={featured ? 190 : 300}>
       <BarChart data={data} barGap={4} barCategoryGap="20%">
-        <CartesianGrid strokeDasharray="3 3" stroke="#1E293B" vertical={false} />
+        <CartesianGrid strokeDasharray="3 3" stroke={featured ? '#ffffff48' : '#dfd5ce'} vertical={false} />
         <XAxis
           dataKey="label"
-          tick={{ fill: '#94A3B8', fontSize: 12 }}
-          axisLine={{ stroke: '#1E293B' }}
+          tick={{ fill: featured ? '#ffffff' : '#6e635b', fontSize: 12 }}
+          axisLine={{ stroke: '#dfd5ce' }}
           tickLine={false}
         />
         <YAxis
-          tick={{ fill: '#94A3B8', fontSize: 12 }}
+          tick={{ fill: featured ? '#ffffff' : '#6e635b', fontSize: 12 }}
           axisLine={false}
           tickLine={false}
           tickFormatter={(value) => `₹${(value / 1000).toFixed(0)}k`}
@@ -46,20 +46,20 @@ const MonthlyBarChart = ({ data = [] }) => {
         <Legend
           wrapperStyle={{ paddingTop: '16px' }}
           formatter={(value) => (
-            <span className="text-caption text-text-secondary">{value}</span>
+            <span className={featured ? "text-caption text-white" : "text-caption text-text-secondary"}>{value}</span>
           )}
         />
         <Bar
           dataKey="income"
           name="Income"
-          fill="#10B981"
+          fill={featured ? '#fff4dd' : '#237555'}
           radius={[6, 6, 0, 0]}
           animationDuration={800}
         />
         <Bar
           dataKey="expense"
           name="Expense"
-          fill="#EF4444"
+          fill={featured ? '#481510' : '#bc4c28'}
           radius={[6, 6, 0, 0]}
           animationDuration={800}
           animationBegin={200}

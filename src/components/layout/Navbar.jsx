@@ -1,45 +1,22 @@
-import { Menu, Bell } from 'lucide-react';
+import { Link, NavLink } from 'react-router-dom';
+import { Zap, LogOut } from 'lucide-react';
+import { NAV_ITEMS, ADMIN_NAV_ITEMS } from '../../constants';
 import { useAuth } from '../../context/AuthContext';
-import { getInitials, getGreeting } from '../../utils/formatters';
+import { getInitials } from '../../utils/formatters';
 
-const Navbar = ({ title, onMenuClick }) => {
-  const { user } = useAuth();
-
+export default function Navbar() {
+  const { user, isAdmin, logout } = useAuth();
+  const items = isAdmin ? [...NAV_ITEMS, ...ADMIN_NAV_ITEMS] : NAV_ITEMS;
   return (
-    <header className="sticky top-0 z-20 bg-background/80 backdrop-blur-xl border-b border-border/50">
-      <div className="flex items-center justify-between px-4 md:px-6 lg:px-8 h-16">
-        {/* Left */}
-        <div className="flex items-center gap-4">
-          <button
-            onClick={onMenuClick}
-            className="lg:hidden p-2 rounded-lg text-text-muted hover:text-text-primary hover:bg-card-hover transition-colors"
-          >
-            <Menu className="w-5 h-5" />
-          </button>
-          <div>
-            <h2 className="text-heading-4 font-semibold text-text-primary">{title}</h2>
-            <p className="text-caption text-text-muted hidden md:block">
-              {getGreeting()}, {user?.name || user?.email || 'User'}
-            </p>
-          </div>
-        </div>
-
-        {/* Right */}
-        <div className="flex items-center gap-3">
-          {/* Notifications (decorative) */}
-          <button className="relative p-2 rounded-lg text-text-muted hover:text-text-primary hover:bg-card-hover transition-colors">
-            <Bell className="w-5 h-5" />
-            <span className="absolute top-1.5 right-1.5 w-2 h-2 bg-accent rounded-full" />
-          </button>
-
-          {/* Avatar */}
-          <div className="w-9 h-9 rounded-full bg-accent/20 flex items-center justify-center text-caption font-bold text-accent cursor-default">
-            {getInitials(user?.name || user?.email)}
-          </div>
-        </div>
+    <header className="app-header">
+      <Link to="/dashboard" className="wordmark"><Zap aria-hidden="true" />FinanceIQ</Link>
+      <nav aria-label="Main navigation" className="tab-strip">
+        {items.map(item => <NavLink key={item.path} to={item.path}>{item.label}</NavLink>)}
+      </nav>
+      <div className="flex items-center gap-2">
+        <Link to="/settings" className="avatar" aria-label="Account settings">{getInitials(user?.name || user?.email)}</Link>
+        <button className="logout" aria-label="Sign out" onClick={logout}><LogOut size={18} /></button>
       </div>
     </header>
   );
-};
-
-export default Navbar;
+}

@@ -47,19 +47,8 @@ export const ROLES = [
 ];
 
 export const CHART_COLORS = [
-  '#3B82F6', // Blue
-  '#8B5CF6', // Purple
-  '#10B981', // Emerald
-  '#F59E0B', // Amber
-  '#EF4444', // Red
-  '#EC4899', // Pink
-  '#06B6D4', // Cyan
-  '#F97316', // Orange
-  '#14B8A6', // Teal
-  '#6366F1', // Indigo
-  '#84CC16', // Lime
-  '#A855F7', // Violet
-  '#E11D48', // Rose
+  '#76251b', '#d5662c', '#dfa76e', '#5c7062', '#8b614d', '#bf8063',
+  '#533a35', '#dd8e38', '#739384', '#977782', '#a7a367', '#a95d46', '#693e4b',
 ];
 
 export const CATEGORY_ICONS = {

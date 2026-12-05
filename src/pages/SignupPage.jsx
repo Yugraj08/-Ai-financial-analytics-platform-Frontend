@@ -5,7 +5,6 @@ import { Mail, Lock, User, ArrowRight, CheckCircle } from 'lucide-react';
 import InputField from '../components/ui/InputField';
 import Button from '../components/ui/Button';
 import { useAuth } from '../context/AuthContext';
-import { ROLES } from '../constants';
 
 const SignupPage = () => {
   const { register } = useAuth();
@@ -15,7 +14,6 @@ const SignupPage = () => {
     email: '',
     password: '',
     confirmPassword: '',
-    role: 'VIEWER',
   });
   const [errors, setErrors] = useState({});
   const [apiError, setApiError] = useState('');
@@ -45,7 +43,6 @@ const SignupPage = () => {
         name: form.name,
         email: form.email,
         password: form.password,
-        role: form.role,
       });
       setSuccess(true);
       setTimeout(() => navigate('/login'), 2000);
@@ -163,27 +160,6 @@ const SignupPage = () => {
           onChange={(e) => handleChange('confirmPassword', e.target.value)}
           error={errors.confirmPassword}
         />
-
-        {/* Role */}
-        <div className="space-y-1.5">
-          <label className="block text-body-sm font-medium text-text-secondary">Role</label>
-          <div className="grid grid-cols-3 gap-2">
-            {ROLES.map((r) => (
-              <button
-                key={r.value}
-                type="button"
-                onClick={() => handleChange('role', r.value)}
-                className={`px-3 py-2.5 rounded-xl text-caption font-medium transition-all duration-200 border ${
-                  form.role === r.value
-                    ? 'bg-accent/10 border-accent/30 text-accent'
-                    : 'bg-background/50 border-border text-text-secondary hover:border-text-muted'
-                }`}
-              >
-                {r.label}
-              </button>
-            ))}
-          </div>
-        </div>
 
         <Button
           type="submit"

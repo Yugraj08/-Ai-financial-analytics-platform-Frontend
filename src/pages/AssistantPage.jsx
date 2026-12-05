@@ -149,7 +149,7 @@ const AssistantPage = () => {
       variants={pageTransition}
       initial="hidden"
       animate="visible"
-      className="flex flex-col h-[calc(100vh-4rem)]"
+      className="assistant-panel flex flex-col"
     >
       {/* Header */}
       <div className="flex items-center justify-between px-4 md:px-6 lg:px-8 py-4 border-b border-border/30">
@@ -186,7 +186,7 @@ const AssistantPage = () => {
       >
         {!hasMessages ? (
           /* ===== Empty State / Welcome ===== */
-          <div className="flex flex-col items-center justify-center h-full text-center max-w-2xl mx-auto space-y-8">
+          <div className="flex flex-col items-center justify-center min-h-full text-center max-w-2xl mx-auto space-y-8">
             {/* AI Logo */}
             <motion.div
               initial={{ opacity: 0, scale: 0.8 }}

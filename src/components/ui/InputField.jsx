@@ -1,4 +1,4 @@
-import { useState, forwardRef } from 'react';
+import { useId, useState, forwardRef } from 'react';
 import { Eye, EyeOff } from 'lucide-react';
 import { cn } from '../../utils/formatters';
 
@@ -11,13 +11,15 @@ const InputField = forwardRef(({
   ...props
 }, ref) => {
   const [showPassword, setShowPassword] = useState(false);
+  const generatedId = useId();
+  const inputId = props.id || generatedId;
   const isPassword = type === 'password';
   const inputType = isPassword ? (showPassword ? 'text' : 'password') : type;
 
   return (
     <div className="space-y-1.5">
       {label && (
-        <label className="block text-body-sm font-medium text-text-secondary">
+        <label htmlFor={inputId} className="block text-body-sm font-medium text-text-secondary">
           {label}
         </label>
       )}
@@ -29,6 +31,9 @@ const InputField = forwardRef(({
         )}
         <input
           ref={ref}
+          id={inputId}
+          aria-invalid={!!error}
+          aria-describedby={error ? `${inputId}-error` : undefined}
           type={inputType}
           className={cn(
             'w-full px-4 py-3 bg-background/50 border rounded-xl',
@@ -45,6 +50,7 @@ const InputField = forwardRef(({
         {isPassword && (
           <button
             type="button"
+            aria-label={showPassword ? "Hide password" : "Show password"}
             onClick={() => setShowPassword(!showPassword)}
             className="absolute right-3 top-1/2 -translate-y-1/2 text-text-muted hover:text-text-secondary transition-colors"
           >
@@ -57,7 +63,7 @@ const InputField = forwardRef(({
         )}
       </div>
       {error && (
-        <p className="text-caption text-error flex items-center gap-1 mt-1">
+        <p id={`${inputId}-error`} className="text-caption text-error flex items-center gap-1 mt-1">
           {error}
         </p>
       )}
